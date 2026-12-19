@@ -1,0 +1,25 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  wollok-ts:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar wollok-ts-cli
+        run: npm install -g wollok-ts-cli
+
+      - name: Ejecutar tests
+        run: wollok test -p ./
+
+      - name: Ejecutar lint
+        run: wollok lint -p ./
